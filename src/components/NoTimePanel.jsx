@@ -50,9 +50,9 @@ export default function NoTimePanel({ tickets, loading, agents = [], domain, onT
           Todos os tickets têm horas registradas
         </p>
       ) : (
-        <div className="max-h-[320px] overflow-y-auto">
+        <div>
           <table className="w-full text-sm">
-            <thead className="text-xs text-gray-500 uppercase border-b sticky top-0 bg-white">
+            <thead className="text-xs text-gray-500 uppercase border-b">
               <tr>
                 <th className="text-left py-2 px-1">#</th>
                 <th className="text-left py-2 px-1">Assunto</th>
