@@ -12,6 +12,7 @@ import NoTimePanel from './components/NoTimePanel';
 import ScheduledPanel from './components/ScheduledPanel';
 import TimeMatrixPanel from './components/TimeMatrixPanel';
 import OpenByCustomerPanel from './components/OpenByCustomerPanel';
+import CompanyMatrixPanel from './components/CompanyMatrixPanel';
 import SettingsModal from './components/SettingsModal';
 import TimeAuditModal from './components/TimeAuditModal';
 import TicketDetailDrawer from './components/TicketDetailDrawer';
@@ -176,10 +177,13 @@ export default function App() {
           {/* 8 — Atividade Agendada */}
           <ScheduledPanel tickets={tickets} agents={agents} domain={config.domain} onTicketClick={setSelectedTicket} />
 
-          {/* 9 — Tickets abertos por cliente (tabela) */}
+          {/* 9 — Consultor × Empresa (matriz) */}
+          <CompanyMatrixPanel tickets={tickets} projectTickets={projectTickets} agents={agents} domain={config.domain} />
+
+          {/* 10 — Tickets abertos por cliente (tabela) */}
           <OpenByCustomerPanel tickets={tickets} agents={agents} domain={config.domain} onTicketClick={setSelectedTicket} />
 
-          {/* 10 — Horas por Consultor */}
+          {/* 11 — Horas por Consultor */}
           <TimeMatrixPanel timeEntries={timeEntries} agents={agents} loading={timeMatrixLoading} ticketCompanyMap={ticketCompanyMap} />
 
         </main>
