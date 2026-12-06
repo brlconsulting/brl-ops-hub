@@ -23,7 +23,12 @@ function countBadge(count) {
 }
 
 export default function CompanyMatrixPanel({ tickets, projectTickets = [], agents, domain }) {
-  const all = [...tickets, ...projectTickets];
+  const seen = new Set();
+  const all = [...tickets, ...projectTickets].filter(t => {
+    if (seen.has(t.id)) return false;
+    seen.add(t.id);
+    return true;
+  });
 
   if (all.length === 0) return null;
 
