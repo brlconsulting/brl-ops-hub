@@ -27,6 +27,15 @@ export default function CompanyMatrixPanel({ tickets, projectTickets = [], agent
 
   if (all.length === 0) return null;
 
+  // Resolve company_id → name a partir dos tickets que têm o objeto company embutido
+  // (fetchProjectTickets usa a search API que não suporta include=company)
+  const companyIdMap = new Map();
+  for (const t of all) {
+    if (t.company_id && t.company?.name) {
+      companyIdMap.set(t.company_id, t.company.name);
+    }
+  }
+
   // Mapa agentId → nome
   const agentMap = new Map(agents.map(a => [a.id, a.contact?.name?.split(' ')[0] || `Agente ${a.id}`]));
 
@@ -51,7 +60,7 @@ export default function CompanyMatrixPanel({ tickets, projectTickets = [], agent
   const matrix = {};
   for (const t of all) {
     const agKey = t.responder_id ?? '__sem_agente__';
-    const coKey = t.company?.name || '__sem__';
+    const coKey = t.company?.name || companyIdMap.get(t.company_id) || '__sem__';
     if (!matrix[agKey]) matrix[agKey] = {};
     if (!matrix[agKey][coKey]) matrix[agKey][coKey] = [];
     matrix[agKey][coKey].push(t);
